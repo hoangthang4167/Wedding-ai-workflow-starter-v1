@@ -1,0 +1,13 @@
+/*
+ * src/styles/
+ *
+ * Global styles, design tokens, and CSS utilities.
+ *
+ * Files expected here (created in FE-002 after visual direction is approved):
+ *   - tokens.css    — CSS custom properties for the wedding design system
+ *   - typography.css — font imports and typographic scale
+ *   - utilities.css  — optional single-purpose utility classes
+ *
+ * During FE-001, all base styles live in src/index.css.
+ * This folder is created now to establish the intended structure.
+ */
