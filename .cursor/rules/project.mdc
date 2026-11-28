@@ -1,0 +1,16 @@
+---
+description: Shared project rules for the Wedding Invitation Platform
+alwaysApply: true
+---
+
+# Shared repository contract
+
+Read the root `AGENTS.md` before planning, answering project questions, or editing files. It is the canonical source of engineering rules for every AI tool.
+
+Also read the relevant project documents (`PROJECT_SPEC.md`, `ARCHITECTURE.md`, `docs/TASKS.md`, and `docs/DATABASE_SCHEMA.md` when applicable). Do not assume a document exists if it is absent.
+
+Follow the task's scope and file ownership. One task has one writing owner. If another agent is editing the same worktree, stop and coordinate instead of overlapping changes.
+
+Do not add dependencies, alter architecture, modify database/auth/API/deployment contracts, expose secrets, or perform destructive Git operations without explicit human approval. Do not commit, push, merge, or deploy unless explicitly authorized.
+
+Before handoff, inspect the diff, run available relevant checks, and report exact results. Never claim checks passed unless they were executed.
