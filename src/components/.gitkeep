@@ -1,0 +1,14 @@
+/*
+ * src/components/
+ *
+ * Shared UI components used across the invitation page.
+ *
+ * Naming conventions:
+ *   - Each component lives in its own folder: components/Button/
+ *   - Component file: Button.tsx
+ *   - Styles:         Button.module.css
+ *   - Export:         index.ts (optional, only when re-exports are useful)
+ *
+ * Components are created here when FE-003 and later tasks begin.
+ * Do not create empty component files prematurely.
+ */

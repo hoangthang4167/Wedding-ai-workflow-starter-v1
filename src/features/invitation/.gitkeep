@@ -1,0 +1,14 @@
+/*
+ * src/features/invitation/
+ *
+ * Invitation-specific sections and page-level components.
+ *
+ * Each section of the invitation page (Hero, EventDetails, RSVP, etc.)
+ * will be implemented here as individual components in subsequent tasks.
+ *
+ * Naming conventions:
+ *   - Section component:  HeroSection.tsx
+ *   - Styles:             HeroSection.module.css
+ *
+ * Components are created here when FE-003 and later tasks begin.
+ */
