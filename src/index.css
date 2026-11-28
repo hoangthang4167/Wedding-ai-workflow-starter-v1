@@ -1,60 +1,49 @@
 /*
  * index.css — Global base styles
  *
- * Phase: FE-001 Foundation
- * Status: Minimal reset and neutral tokens only.
- *         Wedding-specific design tokens will be defined in FE-002
- *         after the visual direction is approved by the project owner.
+ * Phase: FE-002 — Design Tokens & Global Styles
+ * Visual Direction: Editorial Luxury (approved 2026-11-28)
  *
- * Do not add wedding-specific colours, fonts, or decorations here
- * until FE-002 is approved and started.
+ * Architecture:
+ *   1. Import design tokens from src/styles/tokens.css
+ *   2. Apply tokens to :root base styles (font, colour, rendering)
+ *   3. Full CSS reset (box-sizing, margins, element defaults)
+ *   4. Global typographic scale using token vars
+ *   5. Focus-visible baseline
+ *   6. Root mount layout
+ *
+ * Components: each component uses a co-located CSS Module.
+ * Token values must not be hard-coded in component CSS — always use var().
  */
 
 /* -------------------------------------------------------------------------
- * CSS Custom Properties — neutral placeholder tokens
- * These will be replaced/extended by the approved design system in FE-002.
+ * 0. Design token import
+ * ------------------------------------------------------------------------- */
+@import './styles/tokens.css';
+
+/* -------------------------------------------------------------------------
+ * 1. :root base — apply tokens to root element
  * ------------------------------------------------------------------------- */
 :root {
-  /* Neutral text colours */
-  --color-text: #111827;
-  --color-text-muted: #6b7280;
-
-  /* Neutral surface colours */
-  --color-bg: #ffffff;
-  --color-surface: #f9fafb;
-  --color-border: #e5e7eb;
-
-  /* Typography — system stack until a web font is approved */
-  --font-sans: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-  --font-serif: Georgia, 'Times New Roman', serif;
-  --font-mono: ui-monospace, Consolas, 'Courier New', monospace;
-
-  /* Base spacing unit (8-point grid) */
-  --space-1: 0.25rem;  /* 4px  */
-  --space-2: 0.5rem;   /* 8px  */
-  --space-3: 0.75rem;  /* 12px */
-  --space-4: 1rem;     /* 16px */
-  --space-6: 1.5rem;   /* 24px */
-  --space-8: 2rem;     /* 32px */
-  --space-12: 3rem;    /* 48px */
-  --space-16: 4rem;    /* 64px */
-
-  /* Breakpoints are referenced in media queries, not as custom properties */
-
+  /* Active font stacks */
   font-family: var(--font-sans);
-  font-size: 16px;
-  line-height: 1.6;
+  font-size: 16px;             /* base for rem calculations */
+  line-height: var(--leading-normal);
   color: var(--color-text);
   background-color: var(--color-bg);
 
-  /* Improve font rendering */
+  /* Font rendering */
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
+  font-feature-settings: 'kern' 1, 'liga' 1;
+
+  /* Prevent font scaling in landscape while allowing user zoom */
+  -webkit-text-size-adjust: 100%;
 }
 
 /* -------------------------------------------------------------------------
- * Reset
+ * 2. Reset
  * ------------------------------------------------------------------------- */
 *,
 *::before,
@@ -63,8 +52,11 @@
 }
 
 html {
-  /* Prevent font scaling in landscape while allowing user zoom */
-  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+
+  @media (prefers-reduced-motion: reduce) {
+    scroll-behavior: auto;
+  }
 }
 
 body {
@@ -72,7 +64,7 @@ body {
   min-height: 100svh;
 }
 
-/* Remove default list styling when a list has no list role semantics */
+/* Remove default list styling */
 ul,
 ol {
   list-style: none;
@@ -106,7 +98,7 @@ button {
   padding: 0;
 }
 
-/* Avoid orphaned text in headings */
+/* Avoid orphaned text */
 h1,
 h2,
 h3,
@@ -122,17 +114,74 @@ p {
   margin: 0;
 }
 
-/* -------------------------------------------------------------------------
- * Focus visible — ensure keyboard focus is always visible
- * Individual components may override this per their design.
- * ------------------------------------------------------------------------- */
-:focus-visible {
-  outline: 2px solid var(--color-text);
-  outline-offset: 2px;
+a {
+  color: var(--color-text-link);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  transition: color var(--duration-fast) var(--ease-out);
+}
+
+a:hover {
+  color: var(--color-text-link-hover);
 }
 
 /* -------------------------------------------------------------------------
- * Root mount
+ * 3. Global typographic defaults
+ *
+ * Base sizes are set here so plain HTML (outside of components) is readable.
+ * Component CSS Modules override per their design context.
+ * ------------------------------------------------------------------------- */
+h1 {
+  font-family: var(--font-serif);
+  font-size: var(--text-heading-1);
+  font-weight: var(--weight-light);
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-tight);
+  color: var(--color-text-heading);
+}
+
+h2 {
+  font-family: var(--font-serif);
+  font-size: var(--text-heading-2);
+  font-weight: var(--weight-light);
+  line-height: var(--leading-snug);
+  letter-spacing: var(--tracking-tight);
+  color: var(--color-text-heading);
+}
+
+h3 {
+  font-family: var(--font-serif);
+  font-size: var(--text-heading-3);
+  font-weight: var(--weight-regular);
+  line-height: var(--leading-snug);
+  letter-spacing: var(--tracking-normal);
+  color: var(--color-text-heading);
+}
+
+h4,
+h5,
+h6 {
+  font-family: var(--font-sans);
+  font-size: var(--text-heading-4);
+  font-weight: var(--weight-medium);
+  line-height: var(--leading-snug);
+  letter-spacing: var(--tracking-normal);
+  color: var(--color-text-heading);
+}
+
+/* -------------------------------------------------------------------------
+ * 4. Focus visible — keyboard navigation baseline
+ *
+ * Uses the approved palette for consistent, accessible focus rings.
+ * Individual components may set a narrower outline-offset if needed.
+ * ------------------------------------------------------------------------- */
+:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: 3px;
+}
+
+/* -------------------------------------------------------------------------
+ * 5. Root mount
  * ------------------------------------------------------------------------- */
 #root {
   display: flex;
