@@ -1,0 +1,97 @@
+/*
+ * MessageSection.module.css — FE-004
+ *
+ * Visual direction: Editorial Luxury (Ivory & Champagne).
+ * Mobile-first. All values come from design tokens; no hard-coded colours
+ * or spacing. Centered, narrow reading column with generous whitespace and
+ * minimal decoration.
+ */
+
+.message {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: var(--section-gap-sm) var(--container-px);
+}
+
+.inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  width: 100%;
+  max-width: var(--container-narrow);
+  text-align: center;
+  animation: message-enter var(--duration-enter) var(--ease-out) both;
+}
+
+.heading {
+  font-family: var(--font-serif);
+  font-size: var(--text-heading-2);
+  font-weight: var(--weight-light);
+  line-height: var(--leading-snug);
+  letter-spacing: var(--tracking-tight);
+  color: var(--color-text-heading);
+}
+
+.heading::after {
+  content: '';
+  display: block;
+  width: var(--space-8);
+  height: 1px;
+  margin: var(--space-4) auto 0;
+  background-color: var(--color-border);
+}
+
+.body {
+  font-family: var(--font-sans);
+  font-size: var(--text-body-lg);
+  font-weight: var(--weight-regular);
+  line-height: var(--leading-relaxed);
+  color: var(--color-text);
+}
+
+.story {
+  font-family: var(--font-serif);
+  font-size: var(--text-body);
+  font-style: italic;
+  line-height: var(--leading-relaxed);
+  color: var(--color-text-muted);
+}
+
+@keyframes message-enter {
+  from {
+    opacity: 0;
+    transform: translateY(var(--space-4));
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Tablet and up: a little more vertical breathing room */
+@media (min-width: 768px) {
+  .message {
+    padding: var(--section-gap) var(--container-px-md);
+  }
+
+  .inner {
+    gap: var(--space-8);
+  }
+}
+
+/* Desktop: generous whitespace */
+@media (min-width: 1280px) {
+  .message {
+    padding: var(--section-gap-lg) var(--container-px-md);
+  }
+}
+
+/* Respect user motion preference (tokens also zero durations, kept explicit) */
+@media (prefers-reduced-motion: reduce) {
+  .inner {
+    animation: none;
+  }
+}
