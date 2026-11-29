@@ -1,61 +1,11 @@
 /*
- * App.css — Placeholder shell styles
+ * App.css — Page shell
  *
- * Phase: FE-002 — updated to consume design tokens.
- * This file will be replaced or significantly reduced when
- * FE-003 builds the HeroSection and page layout components.
+ * Phase: FE-003 — reduced to a minimal shell.
+ * The HeroSection owns its own layout and spacing via its CSS Module.
+ * Placeholder hero/label styles from FE-001/FE-002 were removed here.
  */
 
 .app {
   min-height: 100svh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: var(--space-8);
-  box-sizing: border-box;
-}
-
-main {
-  text-align: center;
-  max-width: var(--container-narrow);
-}
-
-.app-label {
-  display: block;
-  font-family: var(--font-sans);
-  font-size: var(--text-label);
-  font-weight: var(--weight-medium);
-  letter-spacing: var(--tracking-widest);
-  text-transform: uppercase;
-  color: var(--color-text-muted);
-  margin: 0 0 var(--space-6);
-}
-
-.app-heading {
-  font-family: var(--font-serif);
-  font-size: var(--text-display);
-  font-weight: var(--weight-light);
-  letter-spacing: var(--tracking-tightest);
-  line-height: var(--leading-tight);
-  color: var(--color-text-heading);
-  margin: 0 0 var(--space-4);
-}
-
-.app-date {
-  font-family: var(--font-sans);
-  font-size: var(--text-body-lg);
-  letter-spacing: var(--tracking-wide);
-  color: var(--color-text-muted);
-  margin: 0 0 var(--space-12);
-}
-
-.app-note {
-  font-family: var(--font-sans);
-  font-size: var(--text-body-sm);
-  font-style: italic;
-  color: var(--color-text-placeholder);
-  margin: 0;
-  padding: var(--space-4) var(--space-6);
-  border: 1px dashed var(--color-border);
-  border-radius: var(--radius-md);
 }
