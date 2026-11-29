@@ -27,7 +27,7 @@ function formatWeddingDate(isoDate: string): string {
 }
 
 export function HeroSection({ invitation }: HeroSectionProps) {
-  const { couple, weddingDate, invitationMessage, heroImageUrl } = invitation
+  const { couple, weddingDate, heroImageUrl } = invitation
   const headingId = useId()
   const [imageFailed, setImageFailed] = useState(false)
 
@@ -52,7 +52,6 @@ export function HeroSection({ invitation }: HeroSectionProps) {
         <p className={styles.date}>
           <time dateTime={weddingDate}>{formatWeddingDate(weddingDate)}</time>
         </p>
-        <p className={styles.message}>{invitationMessage}</p>
       </div>
 
       <figure className={styles.figure}>

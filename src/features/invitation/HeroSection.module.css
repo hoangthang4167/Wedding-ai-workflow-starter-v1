@@ -69,15 +69,6 @@
   color: var(--color-text-muted);
 }
 
-.message {
-  max-width: var(--container-narrow);
-  margin: 0 auto;
-  font-family: var(--font-sans);
-  font-size: var(--text-body);
-  line-height: var(--leading-relaxed);
-  color: var(--color-text);
-}
-
 .figure {
   grid-area: figure;
   width: 100%;
@@ -135,10 +126,6 @@
   .content {
     align-items: flex-start;
     text-align: left;
-  }
-
-  .message {
-    margin: 0;
   }
 }
 
